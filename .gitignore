@@ -1,0 +1,14 @@
+# Local Codex workspace metadata
+.agents/
+.codex/
+
+# Sample and reference conversion data
+*.opl.csv
+CORRECT.txt
+second data.txt
+
+# Saved converter outputs / scratch CSVs
+*.csv
+*-lifter-data.csv
+*-meet-data.csv
+*.tmp

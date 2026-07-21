@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenLifter CSV Converter</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">OpenLifter OPL Format v1</p>
+          <h1>CSV conversion workspace</h1>
+          <p class="lede">Load OpenLifter files, review the converted rows, make any fixes, then save the upload-ready CSVs.</p>
+        </div>
+        <div class="save-panel">
+          <button id="downloadResults" class="primary" disabled>Save lifter data CSV</button>
+          <button id="downloadMeet" disabled>Save meet data CSV</button>
+        </div>
+      </header>
+
+      <section class="upload-panel" aria-labelledby="uploadTitle">
+        <div>
+          <h2 id="uploadTitle">Load CSV file</h2>
+          <p>Choose one OpenLifter `.opl.csv` file or one saved converter CSV.</p>
+        </div>
+        <label class="drop-zone" for="fileInput" id="dropZone">
+          <input id="fileInput" type="file" accept=".csv,.txt,text/csv,text/plain">
+          <span class="drop-title">Choose file</span>
+          <span class="drop-help">or drag it here</span>
+        </label>
+      </section>
+
+      <section class="status-grid" aria-label="Conversion status">
+        <div class="metric">
+          <span class="metric-value" id="fileCount">0</span>
+          <span class="metric-label">file loaded</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value" id="rowCount">0</span>
+          <span class="metric-label">lifter rows</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value" id="meetCount">0</span>
+          <span class="metric-label">meet data rows</span>
+        </div>
+        <div class="metric warning">
+          <span class="metric-value" id="warningCount">0</span>
+          <span class="metric-label">fields to review</span>
+        </div>
+      </section>
+
+      <section class="review-panel">
+        <div class="toolbar" role="tablist" aria-label="Review tables">
+          <button class="tab active" data-tab="results" role="tab" aria-selected="true">Lifter data</button>
+          <button class="tab" data-tab="meet" role="tab" aria-selected="false">Meet data</button>
+          <label class="search-box">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="name, state, division">
+          </label>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <h2>No file loaded yet</h2>
+          <p>Start by choosing an OpenLifter CSV. The converted result will appear here before anything is saved.</p>
+        </div>
+
+        <div id="resultsPane" class="pane active" role="tabpanel">
+          <div class="table-wrap">
+            <table id="resultsTable" aria-label="Converted lifter data"></table>
+          </div>
+        </div>
+
+        <div id="meetPane" class="pane" role="tabpanel" hidden>
+          <div class="table-wrap narrow">
+            <table id="meetTable" aria-label="Converted meet data"></table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
