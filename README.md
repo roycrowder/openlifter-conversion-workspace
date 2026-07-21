@@ -1,6 +1,6 @@
 # OpenLifter CSV Converter
 
-This is a local-only web app for converting OpenLifter OPL Format v1 CSV files into the upload-ready CSV shape shown by the provided `CORRECT.txt` and meet data example.
+This is a local-only web app for converting OpenLifter OPL Format v1 CSV files into the upload-ready CSV shape and meet data example.
 
 ## How to use it
 
